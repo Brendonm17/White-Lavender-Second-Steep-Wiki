@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stagger and poise - white lavender wiki</title>
+<meta name="description" content="everybody has a balance. when it is gone, the next blow makes them flinch">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/ui/icon.png">
+<link rel="stylesheet" href="../css/type.css">
+<link rel="stylesheet" href="../css/icons.css">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/things.css"><link rel="stylesheet" href="../css/rules.css">
+</head>
+<body data-page="how/stagger.html">
+<a class="skip" href="#main">to the page itself</a>
+<header class="top"><div class="wide">
+<a class="logo" href="../index.html" aria-label="white lavender second steep wiki, home"><img src="../img/ui/logo-white.png" alt=""><img src="../img/ui/logo-lavender.png" alt=""><span class="steep2" aria-hidden="true">second steep</span></a>
+<button class="btn quick" data-search>search</button>
+<nav class="twig" aria-label="the wiki"><ul><li><a class="nut" href="../index.html"><b><span class="i i-home" aria-hidden="true"></span></b>home</a></li><li><a class="nut" href="../items/index.html"><b><span class="i i-weapon" aria-hidden="true"></span></b>items</a></li><li><a class="nut" href="../creatures/index.html"><b><span class="i i-skull" aria-hidden="true"></span></b>creatures</a></li><li><a class="nut" href="../areas/map.html"><b><span class="i i-map" aria-hidden="true"></span></b>places</a></li><li><a class="nut" href="../people/index.html"><b><span class="i i-person" aria-hidden="true"></span></b>people</a></li><li><a class="nut" href="../story/index.html"><b><span class="i i-book" aria-hidden="true"></span></b>story</a></li><li><a class="nut" href="../how/index.html" aria-current="page"><b><span class="i i-gear" aria-hidden="true"></span></b>how to</a></li><li><button class="nut" data-search style="width:100%"><b><span class="i i-search" aria-hidden="true"></span></b>search</button></li></ul></nav>
+</div></header>
+<main id="main">
+<button class="unfold" aria-pressed="false">open everything</button>
+<div class="leafy low"><div class="wide head rule-head"><span class="rule-pic"><span class="i i-fortitude big" aria-hidden="true"></span></span><div><h1 class="chip">stagger and poise</h1><p>everybody has a balance. when it is gone, the next blow makes them flinch</p></div></div></div>
+<div class="wide sideways"><nav aria-label="more of this"><h2 class="tag">fighting</h2><a href="../how/damage.html">damage, step by step</a><a href="../how/two-hands.html">the two-hand grip</a><a href="../how/range.html">reach and range</a><a href="../how/dark-holes.html">dark holes</a><a href="../how/load.html">weight and how you move</a><a href="../how/roll.html">the roll</a><a href="../how/block.html">block, parry, riposte</a><a href="../how/critical-hits.html">critical hits</a><a href="../how/statuses.html">the nine statuses</a><a href="../how/good-effects.html">good effects</a><a href="index.html">all of how to</a></nav><div class="rule"><section class="sec"><p>everyone who fights has a balance, called poise. each hit takes some of it.</p><p>at nothing you stagger: for 0.25 s you can do nothing, and your attack is broken off. then the balance is whole again.</p></section><section class="sec" id="yours"><h2 class="sign">yours</h2><p class="calc">50% of your whole stamina + the poise of your clothes</p><p>so <a href="../how/stat-fortitude.html">fortitude</a> and heavy clothes both help. it comes back all at once 5 s after the last hit, not bit by bit.</p><p>a new bug with nothing on has 36.</p><ul class="dots"><li>a hit takes three quarters of its damage off your balance</li><li>a blocked blow takes none of it. it fills the <a href="../how/block.html">guard's own bar</a> instead</li><li><a href="../items/stubborn-hum.html">the stubborn hum</a> lets light hits pass without touching it</li></ul></section><section class="sec" id="theirs"><h2 class="sign">theirs</h2><p>creatures and bosses have a poise too, and it is on their pages. the stagger on a weapon's page is what one plain blow takes from it.</p><p class="calc">75% of the hit x the weapon's own part (+ 30% of the hit in <a href="../how/two-hands.html">both hands</a>)</p><p>divide the creature's poise by that and you know how many blows make it flinch. its attack is broken off too. some never flinch: their page says so.</p></section><details class="more" id="being-stunned"><summary>being stunned</summary><div class="in"><p>a stun is longer than a stagger: 2.5 s after a good <a href="../how/block.html">parry</a>. <a href="../how/status-sleepy.html">sleepy</a> makes stuns half as long again.</p></div></details></div></div>
+</main>
+<footer class="foot"><div class="pic" aria-hidden="true"></div><div class="sand"><div class="wide cols">
+<p>a fan's wiki for white lavender by sokpop collective, and for its second steep, which is not official. if the game and the wiki disagree, the game is right. <a href="../how/about.html">who made what</a></p>
+<div><button class="btn" data-easy>plain letters</button> <button class="btn" data-look>screen effect off</button></div>
+</div></div></footer>
+<dialog id="find" class="found" aria-label="search"><div class="frame">
+<div class="field"><span class="i i-search" aria-hidden="true"></span><input id="ask" type="search" placeholder="a sword, a bug, a place" aria-label="search the wiki" autocomplete="off"></div>
+<ul id="answers"></ul></div></dialog>
+<script src="../js/site.js"></script><script src="../js/look.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* the people's pages (parts/people.py) */
+.wants .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}
+.wants .row>span:first-child{color:#c9b69b}
+.wants .row>span:last-child{color:#fff}
+/* one conversation: a line that opens */
+.in>.line{margin:4px 0}
+.in>.line>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 18px;align-items:center;background:var(--row);padding:5px 14px 7px;min-height:44px;box-sizing:border-box}
+.in>.line>summary::-webkit-details-marker{display:none}
+.in>.line>summary:hover,.in>.line>summary:focus-visible{background:#5a4f4d}
+.in>.line[open]>summary{background:var(--brown)}
+.in>.line>summary b{font-weight:400;color:#fff}
+.in>.line>summary small{font-size:18px;line-height:22px;color:#c9b69b}
+.talk,.talk ol,.talk ul{list-style:none;margin:0;padding:0}
+.talk{padding:12px 14px 16px;max-width:76ch}
+.talk li{margin:7px 0}
+.talk li>span{color:var(--cream)}
+.talk small{display:block;font-size:18px;line-height:23px;color:#c9b69b;padding-left:18px}
+.talk small.gets{color:#fff}
+.talk .ask>ul{display:grid;gap:12px;margin:10px 0;padding-left:18px;border-left:4px solid var(--brown)}
+.talk .you{display:inline-block;font-weight:400;color:#000;background:var(--cream);padding:1px 12px 4px}
+.talk .ask>ul>li>ol{padding:4px 0 0 6px}
+.easy .talk small,.easy .in>.line>summary small{font-size:15px}
+.pairs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;margin:0 0 12px}
+.pairs dt{color:#c9b69b}
+.pairs dd{margin:0;color:#fff}
+.withpic{display:flex;align-items:center;gap:10px}
+.withpic img{width:40px;height:40px;margin:-4px 0}
+.withpic .i{width:28px;height:28px;margin:0 6px}
+.can span{margin:0 4px}
+.can .i{margin:0 !important}
+@media (max-width:640px){
+  .in>.line>summary{grid-template-columns:minmax(0,1fr)}
+  .talk{padding:10px 6px 14px}
+}

@@ -1,0 +1,103 @@
+/* the story: acts, quests, notices, duels, tunes, endings (parts/story.py). what it shares with the places is in places.css */
+
+/* a question somebody asks, and what follows from each answer */
+.asked{margin:18px 0;background:#2c211b;border-radius:10px;padding:14px 18px 16px}
+.asked .q{margin:0 0 10px;color:var(--gold);font-size:22px;line-height:28px}
+.asked .q:before{content:'\201C'}
+.asked .q:after{content:'\201D'}
+.asked dl{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:8px 16px;margin:0;align-items:start}
+.asked dt{background:#efe3cf;color:#1d120b;border-radius:7px;padding:2px 12px 4px;box-shadow:0 3px 0 #000;max-width:240px;justify-self:start}
+.asked dd{margin:0;padding-top:2px}
+.asked a{color:var(--gold)}
+.says{margin:18px 0}
+.says p{margin:0}
+
+.do{margin:0 0 12px;max-width:640px}
+.miss li{margin:6px 0}
+.miss .mind{color:#ffb38a}
+.miss .mind .i{color:var(--bad)}
+.bit .folds{margin:10px 0 0;gap:0}
+.actfacts{margin:26px 0 34px}
+.actfacts .season{gap:2px 18px}
+.actfacts .warnbox{margin:0}
+.steps{margin:16px 0;gap:12px}
+.steps>li{grid-template-columns:auto minmax(0,1fr)}
+.steps .box{margin:0}
+.dots{padding-left:0}
+.dots>li:before{content:'';flex:none;width:9px;height:9px;margin:9px 3px 0 4px;background:var(--gold);transform:rotate(45deg)}
+.list.dots li{margin:8px 0}
+.bit>div>p:first-child,.tale>div>p:first-child,.words>p:first-child{margin-top:0}
+
+.actcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.actcard{display:block;color:var(--cream);text-decoration:none;text-align:center}
+.actcard:hover{color:#fff}
+.actcard .shot,.actcard .t,.actcard .note{display:block}
+.actcard img{width:100%;height:auto;display:block}
+.actcard .n{display:inline-block;font-size:45px;line-height:52px;color:var(--c)}
+.actcard .t{font-size:24px;line-height:28px}
+.actcard .note{font-size:18px;line-height:23px;margin-top:6px}
+.actcard .note+.note{color:var(--gold)}
+.actline [aria-current]{background:var(--gold);color:#1d120b}
+.season.wideask{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+
+.bit h2>span:last-child{line-height:34px}
+.bit .where{margin:10px 0 0}
+.besides{margin:20px 0 4px;padding:12px 18px 14px;background:#2c211b;border-radius:10px}
+.besides h3{margin:0 0 6px}
+.besides .note{display:block}
+.lies h3{margin:0 0 8px}
+.lies h4{font-weight:400;margin:12px 0 6px;color:#c9b69b}
+.lies h4 a{color:inherit}
+.lots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 28px;align-items:start}
+.bit .shot img,.tale .shot img{width:100%;height:auto;display:block}
+
+.tale{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px 36px;align-items:start}
+.tale aside .thin+.frame{margin-top:14px}
+.tale>div{max-width:820px}
+.leafy.small+.tale{margin-top:36px}
+.pays{margin:22px 0}
+.pays h2{font-weight:400;font-size:24px;line-height:30px;color:var(--orange);margin:0 0 6px}
+.pays p{margin:0}
+.done1{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.actline .done1 .box{width:24px;height:24px}
+
+.notices,.rungs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;align-items:start}
+.notice,.rung,.tune{scroll-margin-top:70px}
+.notice h3,.rung h3,.tune h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:27px;line-height:32px;color:var(--gold)}
+.notice h3 .box,.rung h3 .box,.tune h3 .box{margin-left:auto;flex:none}
+.tune h3 a,.rung h3 a{color:inherit}
+.tune h3 img{width:48px;height:48px}
+.mayor{background:#efe3cf;color:#38220f;padding:10px 14px 12px;margin:0 0 12px;border-radius:4px}
+.notice>p:last-child,.rung>p:last-child,.tune>p:last-child{margin-bottom:0}
+.payrow{display:flex;gap:10px;align-items:center}
+.payrow img{width:48px;height:48px;margin:-8px 0}
+.rung .foe{float:right;margin:-6px -6px 0 8px;width:104px;height:104px}
+
+.table .wide-note{max-width:360px;font-size:18px;line-height:24px}
+.table.year td:first-child{width:26%}
+.table.year td:last-child{width:28%}
+.end{scroll-margin-top:16px;margin:40px 0}
+.end>h2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:32px;line-height:38px;color:var(--gold);margin:0 0 14px}
+.end>h2 small{font-size:18px}
+.end>h2 .done1{margin-left:auto;font-size:18px;color:var(--cream)}
+.tell{margin:16px 0}
+.tell>div{padding-left:22px;border-left:4px solid #4a3a30;margin:8px 0 26px 8px}
+
+@media(max-width:1000px){
+.actcards{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tale{grid-template-columns:minmax(0,1fr)}
+.tale aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tale aside .thin+.frame{margin-top:0}
+}
+@media(max-width:640px){
+.actcards{grid-template-columns:1fr 1fr;gap:10px}
+.asked dl{grid-template-columns:minmax(0,1fr)}
+.asked dd{margin:0 0 8px}
+.season.wideask{grid-template-columns:minmax(0,1fr)}
+.table.year,.table.year tbody,.table.year tr,.table.year td{display:block;width:auto!important;min-width:0}
+.table.year thead{display:none}
+.table.year td:empty{display:none}
+.table.year td[data-t]::before{content:attr(data-t) " ";color:var(--orange)}
+.notices,.rungs,.lots{grid-template-columns:minmax(0,1fr)}
+.end>h2 .done1{margin-left:0;width:100%}
+}

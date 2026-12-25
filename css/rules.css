@@ -1,0 +1,53 @@
+/* the pages under how to (parts/rules.py) */
+.leafy.low:before{width:840px;height:300px;margin-left:-420px;background-size:840px 300px;image-rendering:pixelated}
+.leafy.low>.head{min-height:304px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 10px}
+.leafy.low>.rule-head,.leafy.low>.recipe-head{display:grid;grid-template-columns:auto auto;justify-content:center;gap:26px}
+.leafy.low .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin:12px auto 0;max-width:560px}
+.leafy.low .facts,.leafy.low .facts a,.leafy.low .facts b,.leafy.low .facts span{color:#0b1004}
+.leafy.low .tabs{margin-top:10px}
+.rule-head h1+p{max-width:430px}
+.recipe-head h1+p{max-width:400px}
+.rule-pic{width:112px;height:112px;display:grid;place-items:center;background:#000}
+.rule-pic .i{width:72px;height:72px}
+.rule-pic img{width:96px;height:96px}
+.recipe-head .slate{width:188px;height:188px;display:grid;place-items:center}
+.wide.rule>.sec:first-child{margin-top:20px}
+
+.rule .rows{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.rule .rows li{display:flex;gap:14px;align-items:flex-start;background:var(--row);padding:10px 14px;margin:0;max-width:none}
+.rule .rows li>.i{width:36px;height:36px;flex:none;margin-top:2px}
+.rule .rows li>img{width:56px;height:56px;flex:none}
+.rule .rows .note{display:block;color:var(--paper)}
+@media (min-width:900px){.rule .rows.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.rule ol.dots li{margin:6px 0 6px 30px;list-style:decimal}
+.rule .tip{margin:16px 0;max-width:80ch}
+.rule .tip p{margin:0}
+.rule .frame.scroll{margin:14px 0 18px}
+.plain.short{width:auto;min-width:min(420px,100%)}
+.plain.say3 td{white-space:normal;min-width:100px}
+.plain.say3 th[scope=row]{min-width:210px;max-width:380px}
+.first-pic th[scope=row] img{width:40px;height:40px;vertical-align:middle;margin-right:8px}
+.rule .nine img{width:40px;height:40px;flex:none}
+.glossary{margin:0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 22px}
+.glossary dt{color:var(--gold);scroll-margin-top:14px;text-align:right}
+.glossary dd{margin:0;max-width:80ch}
+.glossary dt:target,.glossary dt:target+dd{background:var(--row)}
+
+.plain.left td,.plain.left thead th{text-align:left}
+@media (max-width:640px){
+  .leafy.low:before{width:700px;height:100%;margin-left:-350px;background-size:700px 100%;top:0}   /* as tall as its words */
+  .leafy.low>.head{min-height:250px;padding:18px 22px 40px}
+  .leafy.low>.rule-head,.leafy.low>.recipe-head{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}
+  .rule-pic{width:72px;height:72px}.rule-pic .i{width:54px;height:54px}.rule-pic img{width:64px;height:64px}
+  .recipe-head .slate{width:120px;height:120px}
+  .sideways>nav a{padding:6px 0}
+  .glossary{grid-template-columns:minmax(0,1fr);gap:0}
+  .glossary dt{text-align:left}
+  .glossary dd{margin:0 0 14px}
+  .plain.say3 th[scope=row]{min-width:150px}
+}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:0 0 6px}
+.tiles li{display:flex;gap:12px;align-items:center;margin:0;padding:5px 12px;background:var(--row)}
+.tiles li .i{width:28px;height:28px;color:var(--paper)}
+.tiles a{color:#fff}

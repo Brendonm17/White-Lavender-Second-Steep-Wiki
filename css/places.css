@@ -1,0 +1,201 @@
+/* places: the map, the plans, the lists of every room (parts/places.py) */
+
+.leafy.low:before{height:300px;background-size:1120px 300px}
+.leafy.low .head{padding-bottom:78px}
+.got{display:flex;gap:10px;align-items:center;margin:12px 0 0;cursor:pointer}
+
+.leafy.small:before{height:236px;background-size:1120px 236px}
+.leafy.small .head{padding:22px 0 26px}
+.leafy.small .head p{margin-top:8px}
+.leafy.small .actline{margin-top:10px}
+
+/* a room: photo and ways out, plan, who is there, on one screen */
+.room3{display:grid;grid-template-columns:372px minmax(0,1fr) 300px;gap:18px 26px;align-items:start}
+.room3 h2{font-weight:400;font-size:24px;line-height:28px;color:var(--orange);margin:0 0 8px}
+.room3 .thumbs{margin-top:6px;gap:6px}
+.room3 .photos .thumbs a{width:84px;border-width:3px}
+.room3 .worn,.bit .worn,.tale .worn{font-size:18px;line-height:24px;text-align:left}
+.room3 .ways{margin-top:10px}
+.room3 .shot img{height:auto}
+.room3 .plan svg{max-height:470px}
+.room3 .plan .key{gap:4px 6px;margin-top:8px;font-size:18px;justify-content:center}
+.room3 .plan .key .tog{gap:6px}
+.room3 .warnbox{margin-top:18px}
+.room3 .ways.many{grid-column:1/-1;margin:0}
+.ways.many .rows{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px 24px}
+.rows.tight{gap:6px}
+.rows.tight>li{grid-template-columns:auto minmax(0,1fr)}
+.rows small{color:#c9b69b;font-size:18px}
+.rows small a{color:inherit}
+.mini{display:flex;align-items:center;justify-content:center;width:44px;height:34px}
+.mini img{width:52px;height:52px;margin:-9px -4px;max-width:none}
+.rows small.bossy{background:var(--bad);color:#1d120b;border-radius:6px;padding:0 8px 2px;margin-left:4px}
+.whos a{color:var(--gold)}
+.folds{margin:30px 0 0;display:grid;gap:2px}
+.folds>.more{min-width:0}
+
+/* a list whose rows open */
+.rows.lines{gap:6px}
+.rows.lines>li{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 12px}
+.rows.lines>li>.box{margin:7px 0 0}
+.line>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--row);color:#fff;padding:8px 14px 10px;min-height:46px;box-sizing:border-box}
+.line>summary::-webkit-details-marker{display:none}
+.line>summary:hover,.line>summary:focus-visible{background:#5a4f4d}
+.line[open]>summary{background:var(--brown)}
+.line .pic{display:flex;align-items:center;gap:8px;min-width:30px}
+.rows .line .pic img{width:44px;height:44px;margin:-6px 0}
+.line .what b{font-weight:400}
+.line .what small{color:#c9b69b;font-size:18px;margin-left:10px}
+.line .right{color:var(--gold);white-space:nowrap}
+.line>.in{padding:16px 16px 22px;border:solid var(--brown);border-width:0 4px 4px;background:#0d0908}
+.line>.in>p:last-child{margin-bottom:0}
+.lines+.folds,.folds+.lines{margin-top:18px}
+.beside h3{margin:18px 0 8px;font-size:24px;line-height:28px;color:var(--orange)}
+.beside h3:first-child{margin-top:0}
+
+/* a number on the plan and the same number in the list */
+.no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 5px;border-radius:7px;color:#1d120b;line-height:26px;flex:none;box-shadow:0 3px 0 #000}
+.no.k-door{background:#8fa0ff}.no.k-lie{background:#fff}.no.k-grow{background:#c9e265}.no.k-who{background:#e3b6ff}.no.k-odd{background:#ffb1c4}.no.k-bed{background:#e2a35c}
+.rows{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rows>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.rows>li>.no{margin-top:1px}
+.rows .note{display:block}
+.rows .box{margin:-2px 0 0}
+.rows>li.done>span{opacity:.55}
+.rows img{width:40px;height:40px;margin:-6px 0 -6px -2px;vertical-align:middle}
+.rows .i.s{margin-right:6px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px 34px}
+
+.key .tog{display:flex;align-items:center;gap:8px}
+.key .tog i{width:16px;height:16px;border-radius:4px;box-shadow:0 2px 0 #000}
+.plan .pin text{font-family:var(--type);font-size:22px;fill:#1d120b;text-anchor:middle}
+.plan .off{display:none}
+.leafy .plan .plan-note{color:#c9b69b;margin:8px 0 0;font-size:18px;line-height:24px;text-align:left}
+.ways{margin-top:18px;text-align:left}
+.ways h2{font-weight:400;font-size:27px;line-height:32px;color:var(--orange);margin:0 0 8px}
+.ways a,.tag+.x{color:var(--gold)}
+.note.block{display:block}
+.list.frame a,.note a{color:inherit}
+.note a:hover{color:#fff}
+.words{max-width:860px}
+.map .mark g{transform:scale(var(--m,1.6))}
+.pin.big rect:nth-child(2){stroke:#fff;stroke-width:3}
+
+.warnbox{margin:18px 0 0;padding:12px 18px 14px 22px;background:#4a1d12;color:#ffe3cf;border-left:8px solid var(--bad)}
+.warnbox p{margin:0}
+.warnbox p+p{margin-top:10px}
+.warnbox b{font-weight:400;color:#ffb38a}
+.actline{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px}
+.actline>*{background:#1d2a10;color:var(--cream);padding:3px 12px 5px;border-radius:8px;text-decoration:none}
+.actline a:hover{background:#3c4f22;color:#fff}
+.nextto{display:flex;justify-content:space-between;gap:16px;margin:40px 0 0;flex-wrap:wrap}
+.season{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 18px;margin:0}
+.season dt{color:var(--orange)}
+.season dd{margin:0}
+.foe h3 a{color:var(--gold)}
+.foe .note{line-height:24px}
+
+/* the map of everything */
+.mapbox{position:relative;background:#000;border:solid transparent;border-width:20px 20px 24px;border-image:url(../img/ui/frame.png) 10 10 12 10 fill/20px 20px 24px 20px stretch}
+.mapbox .see{height:min(74vh,760px);min-height:420px;overflow:hidden;touch-action:none;cursor:grab;background:#000;position:relative}
+.mapbox .see.held{cursor:grabbing}
+.mapbox svg{display:block;width:100%;height:100%}
+.nojs .mapbox .see{overflow:auto;touch-action:auto}
+.nojs .mapbox svg{min-width:1600px;height:auto}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
+.mapbar .field{flex:1 1 260px}
+.mapbar .group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.nojs .zoom,.nojs .mapbar{display:none}
+.map a:hover path,.map a:focus path{stroke:#fff;stroke-width:16}
+.map a:focus{outline:0}
+.map .dim{opacity:.16}
+.map .hit path{stroke:#fff;stroke-width:18}
+.map .mark{pointer-events:none}
+.map .mark.off{display:none}
+.saywhere{min-height:27px;margin:12px 0 0;color:#c9b69b}
+.hits{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0}
+.hits a{background:var(--row);color:var(--cream);text-decoration:none;padding:3px 12px 5px;border-radius:6px}
+.hits a:hover{background:#fff;color:#000}
+
+/* tables of places */
+.table{width:100%;border-collapse:separate;border-spacing:0 5px;line-height:24px}
+.table th{font-weight:400;text-align:left;color:#c9b69b;padding:0 12px 4px;white-space:nowrap;vertical-align:bottom}
+.table th button{color:#c9b69b;text-align:left}
+.table th button:hover,.table th[aria-sort] button{color:#fff}
+.table th[aria-sort] button:after{content:'';display:inline-block;margin-left:8px;border:7px solid transparent;border-top-color:var(--gold);border-bottom:0;vertical-align:3px}
+.table th[aria-sort=ascending] button:after{border:7px solid transparent;border-bottom-color:var(--gold);border-top:0}
+.table td{background:var(--row);padding:6px 12px 8px;vertical-align:top}
+.table td.num{text-align:right;white-space:nowrap}
+.table a{color:#fff}
+.table .note{display:block}
+.table .box{margin:-2px 0 -4px}
+.table tr.done td{opacity:.6}
+
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.regions a{display:block;text-decoration:none;color:var(--cream)}
+.regions a:hover{color:#fff}
+.regions b{display:block;font-weight:400;font-size:27px;line-height:32px;color:var(--gold)}
+.regions small{display:block;font-size:18px;line-height:24px;color:#c9b69b}
+.roomlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:14px;margin:26px 0 0}
+.roomcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;align-content:start;text-decoration:none;color:var(--cream)}
+.roomcard:hover{color:#fff}
+.roomcard img{grid-column:1/3;width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.roomcard b{font-weight:400;color:var(--gold);line-height:26px}
+.roomcard .marks{display:flex;gap:4px}
+.roomcard .marks .i{width:24px;height:24px}
+.region2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start;margin:30px 0 0}
+dl.facts{margin:0;display:grid;gap:0}
+dl.facts dt{color:var(--orange);margin-top:10px}
+dl.facts dt:first-child{margin-top:0}
+dl.facts dd{margin:0}
+.line .in dl.facts,.region2 dl.facts{grid-template-columns:86px minmax(0,1fr);gap:6px 14px}
+.line .in dl.facts dt,.region2 dl.facts dt{margin:0}
+.line .in dl.facts{margin:0 0 14px}
+.mayor{font-style:normal;color:#c9b69b}
+.four>input{accent-color:var(--gold);width:20px;height:20px;vertical-align:middle;margin:14px 8px 10px 0}
+.four>label{color:var(--gold);cursor:pointer}
+.four>input:not(:checked)~.scroll tr>:nth-child(n+5){display:none}
+.fires .note{display:block}
+.little{background:#000;padding:8px}
+.little svg{display:block;width:100%;height:auto;max-height:380px}
+.tally{position:sticky;top:0;z-index:4;background:#000;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.tally progress{flex:1 1 200px;height:20px;appearance:none;border:0;background:var(--row)}
+.tally progress::-webkit-progress-bar{background:var(--row)}
+.tally progress::-webkit-progress-value{background:var(--gold)}
+.tally progress::-moz-progress-bar{background:var(--gold)}
+.lot{margin:0 0 26px}
+.lot>h3{color:var(--orange);font-size:27px;line-height:34px;margin:26px 0 10px}
+.lot h4{font-weight:400;margin:14px 0 6px;color:#c9b69b}
+
+@media(max-width:1180px){.room3{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.room3>div:nth-child(3){grid-column:1/-1}}
+@media(max-width:1000px){.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.leafy.low:before{height:330px;background-size:780px 330px}
+.leafy.low .head{padding-bottom:36px}
+.leafy.small:before{height:250px;background-size:780px 250px}
+.leafy.small .head{padding:40px 10px 18px}
+.room3{grid-template-columns:minmax(0,1fr)}
+.room3>div:first-child{display:contents}
+.room3 .photos{order:1}.room3 .plan{order:3}.room3 .ways{order:4;margin:0}.room3>div:nth-child(3){order:5}
+.ways.many .rows{grid-template-columns:minmax(0,1fr)}
+.line>summary{padding:8px 10px 10px;gap:10px}
+.line .what small{display:block;margin:0}
+.line>.in{padding:14px 10px 18px;border-width:0 2px 2px}
+.leafy.low .head{padding-top:40px}
+.region2{grid-template-columns:minmax(0,1fr)}
+.roomlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roomcard .marks .i{width:20px;height:20px}
+.line .in dl.facts,.region2 dl.facts{grid-template-columns:70px minmax(0,1fr)}
+.season{grid-template-columns:minmax(0,1fr)}
+.season dd{margin:0 0 10px}
+.mapbox{border-width:10px 10px 12px;border-image-width:10px 10px 12px}
+.mapbox .see{height:62vh;min-height:320px}
+.table thead{display:none}
+.table,.table tbody,.table tr,.table td{display:block;width:auto}
+.table tr{margin:0 0 12px;background:var(--row);padding:8px 12px 10px}
+.table td,.table td.num{padding:1px 0;text-align:left;white-space:normal}
+.table td:empty{display:none}
+.table td[data-t]:before{content:attr(data-t) ' ';color:#c9b69b}
+.nextto{justify-content:center}
+}

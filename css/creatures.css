@@ -1,0 +1,117 @@
+/* the creatures' pages (parts/creatures.py) */
+.beast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 44px;align-items:start;padding:14px 0 10px}
+.beast:before{top:0;height:470px;background-size:1120px 470px}
+.beast .who{position:relative}
+.beast .tag{position:absolute;z-index:2;left:-6px;top:-8px;margin:0}
+.stand{display:flex;align-items:center;justify-content:center;width:470px;min-height:380px;padding-top:26px;overflow:hidden}
+.stand img{width:420px;height:380px;max-width:none}
+.told h1{font-size:36px;line-height:40px;border-width:8px 24px 10px;margin:0 0 10px}
+.told .cream{margin:0 0 10px;display:table}
+.told .squig{display:block}
+.told .facts{margin-top:8px}
+.told .stat small{font-size:18px;color:#c9b69b;margin-left:10px}
+.told .stat b{text-align:right}
+.in h3{margin:26px 0 8px;color:var(--orange);font-size:18px;line-height:27px;font-weight:400}
+.in h3.at{color:var(--cream)}
+.phases{list-style:none;margin:0;padding:0}
+.phases li{display:grid;grid-template-columns:34px 1fr;margin:10px 0}
+.phases small{font-size:inherit;color:inherit}
+.note.block{display:block}
+.moves small.note{white-space:nowrap}
+.plain .grp th[colspan]{text-align:left}
+.moves .no,.own .no{color:var(--bad)}
+.moves tr.chain th[scope=row]{padding-left:30px}
+.moves td.say,.pair td.say{white-space:normal;text-align:left;min-width:220px}
+.own tr.tell td{background:none;text-align:left;white-space:normal;color:var(--paper);padding:0 12px 12px}
+.where th[scope=row]{min-width:200px}
+.gifts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 18px}
+.gifts li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:var(--row);padding:4px 10px;margin:0;min-height:48px}
+.gifts li img{width:40px;height:40px}
+.gifts li .i{width:32px;height:32px;margin:0 4px}
+.gifts li b{font-weight:400;color:#fff;float:right}
+.gifts li small{display:block;font-size:18px;line-height:22px}
+.fold2 .gifts{margin-top:8px}
+.strips{display:grid;grid-template-columns:repeat(auto-fill,minmax(448px,1fr));gap:14px;margin-top:18px}
+.strip{margin:0;text-align:center}
+.strip img{width:420px;height:84px;max-width:100%}
+.strip figcaption{color:var(--cream);text-align:center}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:14px 0 18px}
+.ways .pic{height:124px}.ways .pic img{width:120px;height:120px}
+.ways .name{font-size:27px;line-height:30px}
+.wall .pic{height:120px}
+.wall .pic img{width:120px;height:120px}
+.wall .name{font-size:18px;line-height:24px}
+.wall small{line-height:22px;display:block}
+.wall small .i{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+.wall small .sh{width:16px;height:16px;margin:0 3px;vertical-align:-2px}
+.top5 ol{list-style:none;margin:6px 0 0;padding:0}
+.top5 li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;margin:4px 0}
+.top5 h3{margin:0;color:var(--gold);font-size:18px;font-weight:400}
+.top5 small{display:block;font-size:18px;line-height:22px;color:#c9b69b}
+.top5 b{font-weight:400;color:#fff}
+.easy .top5 small,.easy .gifts li small{font-size:15px}
+/* the open part: a small picture for each kind of blow, three boxes of three rows */
+.ty{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 14px;color:#fff;text-decoration:none;white-space:nowrap}
+a.ty:hover{text-decoration:underline}
+.ty .i{width:20px;height:20px}
+.tys b{display:flex;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.sh{display:inline-block;width:20px;height:20px;background:var(--cream)}
+.sh.slash{clip-path:polygon(0 90%,10% 60%,35% 30%,70% 10%,100% 0,100% 12%,72% 34%,45% 60%,20% 90%,0 100%)}
+.sh.pierce{clip-path:polygon(100% 0,100% 40%,84% 32%,20% 100%,0 80%,68% 16%,60% 0)}
+.sh.blunt{clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)}
+.sh.magic{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0 18px}
+.answers .ans{margin:0}
+.ans h2{margin:0 0 8px;color:var(--orange);font-size:18px;line-height:24px;font-weight:400}
+.ans .all{color:var(--gold);float:right}
+.three,.tips{list-style:none;margin:0;padding:0}
+.three li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:40px;margin:2px 0}
+.three li img{width:40px;height:40px;margin:-4px 0 -4px -4px}
+.three li .i{width:24px;height:24px;margin:0 6px}
+.three small{display:block;font-size:18px;line-height:22px;color:#c9b69b}
+.three b{font-weight:400;color:#fff}
+.tips{counter-reset:s}
+.tips li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;margin:0 0 8px}
+.tips li:before{content:counter(s);color:var(--gold)}
+/* inside the folds */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;margin:10px 0;max-width:76ch}
+.steps li:before{content:counter(s);color:var(--gold)}
+.steps small{display:block;font-size:18px;line-height:24px;color:#c9b69b}
+.bits{margin:0;padding:0 0 0 22px;max-width:76ch}
+.bits li{margin:4px 0}
+.nums2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 26px;margin:14px 0 0}
+.gifts.big li{grid-template-columns:88px 1fr}
+.gifts.big li img{width:88px;height:88px}
+/* the tick that shows the other columns */
+.wid>input{accent-color:var(--gold);width:20px;height:20px;vertical-align:middle;margin:0 8px 0 0}
+.wid>label{color:var(--gold);cursor:pointer}
+.wid>.frame{margin-top:8px}
+.wid>input:not(:checked)~.scroll small.note{display:none}
+.wid.w4>input:not(:checked)~.scroll tr>:nth-child(n+5):not([colspan]){display:none}
+.easy .three small,.easy .steps small{font-size:15px}
+@media (max-width:1000px){
+  .beast{grid-template-columns:minmax(0,1fr);gap:20px}
+  .beast .who{margin:0 auto;max-width:100%;width:auto}
+  .answers{margin-top:18px}
+}
+@media (max-width:640px){
+  .stand{width:100%;min-height:0;padding-top:30px}
+  .stand img{width:315px;height:285px;max-width:100%;object-fit:contain}
+  .told h1{font-size:27px;line-height:32px}
+  .gifts{grid-template-columns:1fr}
+  .strips{grid-template-columns:minmax(0,1fr)}
+  .strip img{height:auto}
+  .wall,.ways{grid-template-columns:1fr 1fr;gap:10px}
+  .ways .name{font-size:18px;line-height:24px}
+  .ways .pic{height:100px}.ways .pic img{width:96px;height:96px}
+  .wall .pic{height:96px}
+  .wall .pic img{width:96px;height:96px;margin:0}
+  .told .stat .row{flex-wrap:wrap}
+  .stack td[colspan]{grid-column:1/-1}
+  .own .tell td{padding:0}
+  .stack small.note{white-space:normal}
+  .stack td.say,.pair td.say{min-width:0}
+  .pair th[scope=row]{width:118px}
+}
