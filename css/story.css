@@ -101,3 +101,5 @@
 .notices,.rungs,.lots{grid-template-columns:minmax(0,1fr)}
 .end>h2 .done1{margin-left:0;width:100%}
 }
+/* the small line under a name (quests from here, the act by region) */
+.list li>span>.note{display:block}

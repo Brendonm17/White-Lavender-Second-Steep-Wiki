@@ -1,7 +1,7 @@
 /* white lavender wiki, places and story: the map you can move, tables you can sort, and ticks this browser remembers.
    Without this file every page still says everything; it only cannot be moved, sorted or ticked. */
 (function () {
-  var doc = document;
+  var doc = document, WL = window.WL;
   function $(q, el) { return (el || doc).querySelector(q); }
   function $$(q, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(q)); }
   function read(k) { try { return JSON.parse(localStorage.getItem('wl.' + k)) || {}; } catch (e) { return {}; } }
@@ -38,7 +38,13 @@
   function filter() {
     if (!left) return;
     var on = left.getAttribute('aria-pressed') === 'true';
-    $$('.rows>li,.table tbody tr').forEach(function (r) { var b = $$('input[data-tick]', r).filter(function (x) { return x.closest('li,tr') === r; })[0]; if (b) r.style.display = on && b.checked ? 'none' : ''; });
+    /* a row with a box of its own; else, one that opens, when every box in it is ticked */
+    $$('.rows>li,.table tbody tr').forEach(function (r) {
+      var all = $$('input[data-tick]', r), own = all.filter(function (x) { return x.closest('li,tr') === r; });
+      r.wlDone = on && all.length > 0 && (own.length ? own : all).every(function (x) { return x.checked; });
+      see(r);
+    });
+    tidy();
   }
   if (left) left.addEventListener('click', function () { left.setAttribute('aria-pressed', left.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); filter(); });
   var none = $('#allnew');
@@ -67,39 +73,95 @@
     });
   });
 
+  /* ---------------------------------------------------------------- lists: a row is hidden when it is ticked off (r.wlDone) or not what is asked for (r.wlNot) */
+  function see(r) { r.style.display = r.wlDone || r.wlNot ? 'none' : ''; }
+  function shown(r) { return r.style.display !== 'none'; }
+  /* a heading with nothing left under it goes too */
+  function tidy() {
+    $$('section').forEach(function (s) { var l = $$(':scope>.rows>li', s); s.style.display = l.length && !l.some(shown) ? 'none' : ''; });
+    $$('.in h4+ul.rows').forEach(function (u) { u.style.display = u.previousElementSibling.style.display = $$('li', u).some(shown) ? '' : 'none'; });
+  }
+  /* the field that finds: rows by a piece of their name (first) or a word of all the rest, and how many there are */
+  function finder(ask, rows, name) {
+    var told = doc.createElement('p');
+    told.className = 'note told'; told.setAttribute('role', 'status'); told.hidden = true;
+    ask.closest('.field').insertAdjacentElement('afterend', told);
+    rows.forEach(function (r) { r.wlName = WL.plain(name(r)); r.wlRest = WL.plain((r.dataset.w || '') + ' ' + r.textContent); });
+    ask.addEventListener('input', function () {
+      var q = WL.words(ask.value), n = 0;
+      rows.forEach(function (r) { r.wlNot = !WL.finds(r.wlName, r.wlRest, q); if (!r.wlNot) n++; see(r); });
+      told.hidden = !q.length; told.textContent = n ? n + ' of ' + rows.length : 'nothing like that. ask for a little less.';
+      tidy();
+    });
+  }
+  /* "sort by" with its button, for a list that has no headings to press: on a phone, or with columns folded away */
+  function sortbar(before, options, go) {
+    var bar = doc.createElement('div'), drop = doc.createElement('span'), pick = doc.createElement('select'), turn = doc.createElement('button');
+    bar.className = 'sortbar'; drop.className = 'drop'; pick.className = turn.className = 'tog';
+    pick.setAttribute('aria-label', 'sort by'); pick.autocomplete = 'off'; turn.title = 'turn it round';
+    options.forEach(function (x) { var o = doc.createElement('option'); o.value = x[0]; o.textContent = x[1]; pick.appendChild(o); });
+    drop.appendChild(pick); bar.appendChild(doc.createTextNode('sort by')); bar.appendChild(drop); bar.appendChild(turn);
+    before.parentNode.insertBefore(bar, before);
+    pick.addEventListener('change', function () { go(pick.value, false); });
+    turn.addEventListener('click', function () { go(pick.value, true); });
+    return { box: bar, set: function (k, says) { pick.value = k; turn.textContent = says; turn.hidden = !says; } };
+  }
+
   /* ---------------------------------------------------------------- tables that sort */
   $$('table.table').forEach(function (t) {
-    var body = $('tbody', t), rows = $$('tr', body);
-    $$('th', t).forEach(function (th, i) {
-      var b = $('button', th);
-      if (!b) return;
-      b.addEventListener('click', function () {
-        var up = th.getAttribute('aria-sort') !== 'ascending';
-        $$('th', t).forEach(function (x) { x.removeAttribute('aria-sort'); });
-        th.setAttribute('aria-sort', up ? 'ascending' : 'descending');
+    var body = $('tbody', t), rows = $$('tr', body), heads = $$('thead th', t).filter(function (th) { return $('button', th); }), now = null, bar, more = $('input[id^=more-]', t.closest('.four') || t);
+    if (heads.length) {
+      rows.forEach(function (r, i) { r.at = i; });
+      var place = function (th) { return Array.prototype.indexOf.call(th.parentNode.children, th); };
+      /* a cell's worth: a number, words without their "the", or null for an empty one, which goes last either way round */
+      var worth = function (r, i) { var c = r.children[i], v = c.dataset.v || c.textContent.trim(); return !c.textContent.trim() ? null : isNaN(v) ? WL.az(v) : +v; };
+      var by = function (th, up) {
+        var i = place(th), words = false;
+        rows.forEach(function (r) { r.wl = worth(r, i); words = words || typeof r.wl === 'string'; });
         rows.sort(function (a, c) {
-          var x = a.children[i].dataset.v || a.children[i].textContent.trim().toLowerCase(), y = c.children[i].dataset.v || c.children[i].textContent.trim().toLowerCase();
-          var d = !isNaN(x) && !isNaN(y) && x !== '' && y !== '' ? x - y : x < y ? -1 : x > y ? 1 : 0;
-          return up ? d : -d;
+          var x = a.wl, y = c.wl, d = x === null || y === null ? (x === null) - (y === null) : (x < y ? -1 : x > y ? 1 : 0) * (up ? 1 : -1);
+          return d || a.at - c.at;
         });
         rows.forEach(function (r) { body.appendChild(r); });
-      });
-    });
-    var ask = $('[data-filter="' + t.id + '"]');
-    if (ask) ask.addEventListener('input', function () {
-      var w = ask.value.toLowerCase().trim().split(/\s+/);
-      rows.forEach(function (r) { var s = (r.dataset.w || '') + ' ' + r.textContent.toLowerCase(); r.style.display = w.every(function (x) { return s.indexOf(x) >= 0; }) ? '' : 'none'; });
-    });
+        heads.forEach(function (x) { x.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', up ? 'ascending' : 'descending');
+        now = th;
+        if (more && i > 3) more.checked = true;
+        bar.set(String(heads.indexOf(th)), (words ? ['a to z', 'z to a'] : th.textContent === 'act' ? ['earliest first', 'latest first'] : th.textContent === 'level' ? ['lowest first', 'highest first'] : ['least first', 'most first'])[up ? 0 : 1]);
+      };
+      /* the first press: words from a, act and level from the lowest, what is counted from the most */
+      var press = function (th, turn) { by(th, turn && now === th ? th.getAttribute('aria-sort') !== 'ascending' : !('most' in th.dataset)); };
+      heads.forEach(function (th) { $('button', th).addEventListener('click', function () { press(th, true); }); });
+      now = $('th[aria-sort]', t);
+      bar = sortbar(t.closest('.scroll') || t, (now ? [] : [['', 'nothing yet']]).concat(heads.map(function (th, i) { return [String(i), th.textContent]; })), function (k, turn) { if (k !== '') press(heads[+k], turn); });
+      if (!more) bar.box.classList.add('small');
+      if (now) by(now, now.getAttribute('aria-sort') === 'ascending'); else bar.set('', '');
+    }
+    var ask = t.id && $('[data-filter="' + t.id + '"]');
+    if (ask) finder(ask, rows, function (r) { return r.children[0].dataset.v || r.children[0].textContent; });
   });
 
-  /* ---------------------------------------------------------------- lists whose rows open, with a field that finds */
+  /* ---------------------------------------------------------------- lists whose rows open: a field that finds, and one list from a to z */
   $$('[data-lines]').forEach(function (ask) {
-    var box = doc.getElementById(ask.dataset.lines), rows = $$('.lines>li', box);
-    ask.addEventListener('input', function () {
-      var w = ask.value.toLowerCase().trim().split(/\s+/);
-      rows.forEach(function (r) { var s = (r.dataset.w || '') + ' ' + r.textContent.toLowerCase(); r.style.display = w.every(function (x) { return s.indexOf(x) >= 0; }) ? '' : 'none'; });
-      $$('section', box).forEach(function (q) { q.style.display = $$('.lines>li', q).some(function (r) { return r.style.display !== 'none'; }) ? '' : 'none'; });
+    var box = doc.getElementById(ask.dataset.lines), rows = $$('.lines>li', box), parts = $$('section', box), name = function (r) { return $('.what b', r).textContent; };
+    finder(ask, rows, name);
+    if (parts.length < 2) return;
+    var one = doc.createElement('section'), list = doc.createElement('ul'), sorted = rows.slice().sort(function (a, c) { return WL.az(name(a)) < WL.az(name(c)) ? -1 : 1; });
+    one.hidden = true; list.className = 'rows lines'; one.appendChild(list); parts[0].parentNode.insertBefore(one, parts[0]);
+    rows.forEach(function (r) {
+      var act = doc.createElement('span');
+      act.className = 'right'; act.textContent = $('h2', r.closest('section')).textContent.split(',')[0]; act.hidden = true;
+      r.wlHome = r.parentNode; r.wlAct = act; $('summary', r).appendChild(act);
     });
+    var down = false, bar = sortbar(one, [['', 'act'], ['n', 'name']], function (k, turn) {
+      var az = k === 'n';
+      down = az && turn && !down;
+      one.hidden = !az;
+      (az ? down ? sorted.slice().reverse() : sorted : rows).forEach(function (r) { (az ? list : r.wlHome).appendChild(r); r.wlAct.hidden = !az; });
+      bar.set(k, az ? down ? 'z to a' : 'a to z' : '');
+      tidy();
+    });
+    bar.set('', '');
   });
 
   /* ---------------------------------------------------------------- the map of everything */
@@ -170,9 +232,9 @@
   });
   var rooms = $$('a.room', svg), acts = $$('[data-act-only]'), ask = $('#mapask'), hits = $('.hits'), only = '';
   function light() {
-    var w = ask ? ask.value.toLowerCase().trim().split(/\s+/).filter(Boolean) : [], found = [];
+    var w = ask ? WL.words(ask.value) : [], found = [];
     rooms.forEach(function (a) {
-      var ok = !w.length || w.every(function (x) { return a.dataset.w.indexOf(x) >= 0; });
+      var ok = WL.finds(WL.plain(a.dataset.name), WL.plain(a.dataset.w), w);
       a.classList.toggle('hit', !!w.length && ok);
       a.classList.toggle('dim', (!!w.length && !ok) || (!!only && a.dataset.act !== only));
       if (w.length && ok) found.push(a);

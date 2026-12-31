@@ -1,14 +1,18 @@
 /* a page that is one big table (pages.Writer.sorter): sort by any number, show only some, choose the columns, four things side by side.
-   #cols: [{k key, t title, live a sum of sums.js, on shown at first, few the smaller the better, i icon}], #rows: {id: {n, u, act, o, t: {group: [words]}, v: {key: [number, words]}, w, g}} */
+   #cols: [{k key, t title, live a sum of sums.js, on shown at first, few the smaller the better, az words in their order, i icon}], #rows: {id: {n, u, act, o, t: {group: [words]}, v: {key: [number, words]}, w, g}} */
 (function () {
   var WL = window.WL, doc = document, table = doc.querySelector('table.gear');
   if (!table) return;
   var $ = WL.one, $$ = WL.all, make = WL.make, icon = WL.icon, root = WL.root;
   var cols = JSON.parse($('#cols').textContent), data = JSON.parse($('#rows').textContent), byKey = {}, here = doc.body.dataset.page;
   cols.forEach(function (c) { byKey[c.k] = c; });
-  var body = table.tBodies[0], rows = $$('tr', body), on = {}, sort = { k: table.dataset.sort, d: -1 }, chosen = WL.keep('versus ' + here) || [];
-  var word = $('#word'), told = $('#told'), picked = $('#sortby'), base = table.dataset.base;
-  rows.forEach(function (tr) { tr.wl = data[tr.dataset.id]; });
+  var body = table.tBodies[0], rows = $$('tr', body), on = {}, first = table.dataset.sort, sort = { k: first, turned: false }, lent = '', chosen = WL.keep('versus ' + here) || [];
+  var word = $('#word'), told = $('#told'), picked = $('#sortby'), base = table.dataset.base, wrap = $('.bigwrap'), turn = $('#turn'), some = $$('summary').filter(function (s) { return $('[data-f]', s.parentNode); })[0];
+  rows.forEach(function (tr, i) {
+    var e = tr.wl = data[tr.dataset.id];
+    e.at = i; e.az = WL.az(e.n); e.name = WL.plain(e.n);
+    e.rest = WL.plain(e.w + ' ' + Object.keys(e.t).map(function (g) { return e.t[g].join(' '); }).join(' '));
+  });
   chosen = chosen.filter(function (id) { return data[id]; });
 
   /* one thing's value in a column: [number to sort by, words to show] or null */
@@ -24,7 +28,7 @@
     if (!e.g) return;
     var g = e.g, st = WL.bug.st, up = Math.min(WL.bug.up, g.top || 0), v = {};
     if (g.c === 'weapon') v = WL.weapon(g, st, up);
-    else if (g.r) { WL.share(g, st, up).forEach(function (d, i) { v['d' + i] = d; }); v.poise = Math.round(g.poise[up] * 10) / 10; }
+    else if (g.r) { WL.share(g, st, up).forEach(function (d, i) { v['d' + i] = Math.round(d * 10) / 10; }); v.poise = Math.round(g.poise[up] * 10) / 10; }
     else if (g.c === 'spell') v.spell = WL.spell(g, st, up);
     e.live = v;
   }
@@ -39,28 +43,30 @@
     rows.forEach(function (tr) { sums(tr.wl); live.forEach(function (c) { paint(tr, c.k); }); });
     order();
   }
+  /* the best first: the most of it, or the least where less is better; words and acts from their beginning. Turned: the other way */
+  function rises() { var c = byKey[sort.k] || {}; return (sort.k === 'n' || sort.k === 'act' || !!c.few || !!c.az) !== sort.turned; }
+  function byName(a, b) { return a.az < b.az ? -1 : a.az > b.az ? 1 : 0; }
   function order() {
-    var c = byKey[sort.k] || {}, turn = c.few || sort.k === 'act' ? -1 : 1;
-    rows.sort(function (a, b) {
-      if (sort.k === 'n') return (a.wl.n < b.wl.n ? -1 : 1) * -sort.d;
-      var x = cell(a.wl, sort.k), y = cell(b.wl, sort.k);
-      if (!x || !y) return x ? -1 : y ? 1 : a.wl.n < b.wl.n ? -1 : 1;       // what has none of it goes last, either way round
-      return (x[0] - y[0]) * sort.d * turn || (a.wl.n < b.wl.n ? -1 : 1);
+    var c = byKey[sort.k] || {}, up = rises(), way = up ? 1 : -1, says = sort.k === 'n' || c.az ? ['a to z', 'z to a'] : sort.k === 'act' ? ['earliest first', 'latest first'] : ['least first', 'most first'];
+    rows.sort(function (p, q) {
+      var a = p.wl, b = q.wl, x = cell(a, sort.k), y = cell(b, sort.k), d;
+      if (!x || !y) d = x ? -1 : y ? 1 : 0;       // what has none of it goes last, either way round
+      else d = (sort.k === 'n' ? byName(a, b) : x[0] - y[0]) * way;
+      return d || byName(a, b) || (a.act || 9) - (b.act || 9) || a.at - b.at;
     });
     var frag = doc.createDocumentFragment();
     rows.forEach(function (r) { frag.appendChild(r); });
     body.appendChild(frag);
     $$('thead th[data-k]', table).forEach(function (th) {
-      if (th.dataset.k === sort.k) th.setAttribute('aria-sort', sort.d * turn < 0 ? 'descending' : 'ascending'); else th.removeAttribute('aria-sort');
+      if (th.dataset.k === sort.k) th.setAttribute('aria-sort', up ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
     });
-    if (picked.value !== sort.k) picked.value = sort.k;
-    show();
+    picked.value = sort.k; turn.textContent = says[up ? 0 : 1];
+    fit(); show();
   }
   function show() {
-    var q = (word.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    var q = WL.words(word.value), n = 0, set = [];
     rows.forEach(function (tr) {
-      var e = tr.wl, all = e.n + ' ' + e.w + ' ' + Object.keys(e.t).map(function (g) { return e.t[g].join(' '); }).join(' ');
-      var ok = q.every(function (w) { return all.indexOf(w) >= 0; });
+      var e = tr.wl, ok = WL.finds(e.name, e.rest, q);
       Object.keys(on).forEach(function (g) {
         if (!ok || !on[g].length) return;
         ok = on[g].some(function (v) { return g === 'act' ? !!e.act && e.act <= +v : g === 'o' ? e.o === v : (e.t[g] || []).indexOf(v) >= 0; });
@@ -69,42 +75,86 @@
     });
     told.textContent = n === rows.length ? 'all ' + n + ' ' + table.dataset.count : n + ' of ' + rows.length;
     $('#none').hidden = n > 0;
+    Object.keys(on).forEach(function (g) { on[g].forEach(function (v) { set.push(g === 'act' ? 'up to act ' + v : v); }); });
+    if (some) some.textContent = 'show only some' + (set.length ? ': ' + set.join(', ') : '');
+    save();
   }
-  function by(k) { if (sort.k === k) sort.d = -sort.d; else sort = { k: k, d: -1 }; if (!$('th[data-k="' + k + '"]', table)) column(k, true); order(); }
-  table.tHead.addEventListener('click', function (ev) { var th = ev.target.closest('th[data-k]'); if (th) by(th.dataset.k); });
-  picked.addEventListener('change', function () { sort.k = ''; by(picked.value); });
-  $('#turn').addEventListener('click', function () { sort.d = -sort.d; order(); });
+  /* a list sorted by a number it does not show borrows that column, beside the name, until it is sorted by something else */
+  function by(k, turned) {
+    if (lent && lent !== k) { column(lent, false); lent = ''; }
+    if (!head(k)) { lent = k; column(k, true); }
+    sort = { k: k, turned: !!turned };
+    order();
+  }
+  table.tHead.addEventListener('click', function (ev) { var th = ev.target.closest('th[data-k]'); if (th) by(th.dataset.k, sort.k === th.dataset.k && !sort.turned); });
+  picked.addEventListener('change', function () { by(picked.value); });
+  turn.addEventListener('click', function () { by(sort.k, !sort.turned); });
   word.addEventListener('input', show);
   $$('[data-f]').forEach(function (b) {
     b.addEventListener('click', function () {
       var g = b.dataset.f, v = b.dataset.v, l = on[g] = on[g] || [], i = l.indexOf(v);
-      if (g === 'act') { $$('[data-f="act"]').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); on[g] = i >= 0 ? [] : [v]; }
+      if (g === 'act') on[g] = i >= 0 ? [] : [v];
       else if (i >= 0) l.splice(i, 1); else l.push(v);
-      b.setAttribute('aria-pressed', String(on[g].indexOf(v) >= 0));
-      show();
+      press(); show();
     });
   });
-  $('#clear').addEventListener('click', function () { on = {}; word.value = ''; $$('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); show(); });
+  function press() { $$('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String((on[b.dataset.f] || []).indexOf(b.dataset.v) >= 0)); }); }
+  $('#clear').addEventListener('click', function () {
+    on = {}; word.value = ''; press();
+    if (lent) { column(lent, false); lent = ''; }
+    cols.forEach(function (c) { column(c.k, !!c.on); });
+    by(first);
+  });
+  /* back from a thing's page, or the page loaded again: the list stands as it was left */
+  function save() {
+    try { sessionStorage.setItem('wl.list ' + here, JSON.stringify({ k: sort.k, turned: sort.turned, on: on, q: word.value, c: cols.filter(function (c) { return c.k !== lent && head(c.k); }).map(function (c) { return c.k; }) })); } catch (e) { }
+  }
+  function left() {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    try { return nav && nav.type !== 'navigate' && JSON.parse(sessionStorage.getItem('wl.list ' + here)); } catch (e) { return null; }
+  }
+  function restore(s) {
+    if (!s || !(s.k === 'n' || byKey[s.k])) return;
+    on = s.on; word.value = s.q; press();
+    cols.forEach(function (c) { column(c.k, s.c.indexOf(c.k) >= 0); });
+    by(s.k, s.turned);
+  }
 
   /* a column more or less: its cells are made when somebody asks for them */
+  function head(k) { return $('thead th[data-k="' + CSS.escape(k) + '"]', table); }
   function column(k, want) {
-    var th = $('th[data-k="' + CSS.escape(k) + '"]', table), box = $('[data-col="' + CSS.escape(k) + '"]'), c = byKey[k];
-    if (box) box.checked = want;
+    var th = head(k), box = $('[data-col="' + CSS.escape(k) + '"]'), c = byKey[k], next, at;
+    if (box) box.checked = want && k !== lent;
     if (want && !th && c) {
       th = make('th'); th.scope = 'col'; th.dataset.k = k;
       var b = make('button', '', c.i ? '' : c.t);
       if (c.i) { b.title = c.t; b.appendChild(icon(c.i)); b.appendChild(make('span', 'sr', c.t)); }
-      th.appendChild(b); table.tHead.rows[0].appendChild(th);
+      th.appendChild(b);
+      /* its place: beside the name when it is borrowed, else where the columns' own order has it */
+      if (k === lent) next = head('n').nextElementSibling;
+      else for (at = cols.indexOf(c) + 1; at < cols.length && !next; at++) if (cols[at].k !== lent) next = head(cols[at].k);
+      at = next ? Array.prototype.indexOf.call(next.parentNode.children, next) : -1;
+      table.tHead.rows[0].insertBefore(th, next || null);
       rows.forEach(function (tr) {
         var td = make('td'), x;
         td.dataset.c = k; td.dataset.m = c.t; x = cell(tr.wl, k); td.textContent = x ? x[1] : '-'; td.classList.toggle('z', !x);
-        tr.appendChild(td);
+        tr.insertBefore(td, at < 0 ? null : tr.children[at]);
       });
     } else if (!want && th) {
       th.remove(); rows.forEach(function (tr) { var td = $('td[data-c="' + CSS.escape(k) + '"]', tr); if (td) td.remove(); });
     }
   }
-  $$('[data-col]').forEach(function (b) { b.addEventListener('change', function () { column(b.dataset.col, b.checked); }); });
+  /* more columns than the page is wide: the table slides in its own frame and the names stay */
+  function fit() { wrap.classList.remove('over'); wrap.classList.toggle('over', table.offsetWidth > wrap.clientWidth + 1); }
+  addEventListener('resize', fit);
+  $$('[data-col]').forEach(function (b) {
+    b.addEventListener('change', function () {
+      var k = b.dataset.col;
+      if (lent === k) { column(k, false); lent = ''; }        // from here on it is one of the chosen
+      column(k, b.checked);
+      if (!b.checked && sort.k === k) by('n'); else { fit(); save(); }
+    });
+  });
 
   /* side by side */
   var tray = $('.tray'), names = $('#chosen'), dlg = $('#versus');
@@ -152,7 +202,8 @@
     Object.keys(groups).forEach(function (g) { line(g, es.map(function (e) { return (e.t[g] || ['-']).join(', '); }), es.map(function () { return null; })); });
     t.appendChild(b);
   }
-  WL.watch(measure); lay();
+  var was = left();
+  WL.watch(measure); lay(); restore(was);
   var ask = /[?&]q=([^&]*)/.exec(location.search);
   if (ask) { word.value = decodeURIComponent(ask[1]); show(); }
 })();

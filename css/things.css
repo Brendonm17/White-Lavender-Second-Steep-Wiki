@@ -92,7 +92,7 @@
 .pics .pic img{width:56px;height:56px}
 .pics .pic:hover{background:var(--row2)}
 .pics [aria-pressed=true]{background:var(--gold)!important;color:#000}
-.own{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;margin:0 0 10px}
+.own:not(table){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;margin:0 0 10px}
 .own.one{grid-template-columns:minmax(0,1fr) minmax(0,190px);align-items:center;margin:6px 0}
 .swatches{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
 .swatch{width:32px;height:32px;border:4px solid var(--row)}

@@ -39,6 +39,19 @@
     });
   });
 
+  /* a name as a list sorts it, without its "the"; words as people type them: no apostrophes, and "swords" finds a sword */
+  WL.az = function (n) { return n.toLowerCase().replace(/^(the|a|an) (?=.)/, ''); };
+  WL.plain = function (t) { return ' ' + t.toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9%+.]+|\.(?!\d)/g, ' ').trim(); };
+  WL.words = function (q) { return WL.plain(q).split(' ').filter(Boolean); };
+  /* how a word is in a text: 3 a whole word, 2 the start of one, 1 inside one, 0 not at all */
+  function how(t, w) { return (t + ' ').indexOf(' ' + w + ' ') >= 0 ? 3 : t.indexOf(' ' + w) >= 0 ? 2 : t.indexOf(w) >= 0 ? 1 : 0; }
+  WL.how = function (t, w) {
+    var one = w.length < 4 ? w : /(ss|x|ch|sh)es$/.test(w) ? w.slice(0, -2) : /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+    return Math.max(how(t, w), one === w ? 0 : how(t, one));
+  };
+  /* a row of a list is found by a piece of its name, or by a word of all the rest ("ant" is no "elegant") */
+  WL.finds = function (name, rest, q) { return q.every(function (w) { return WL.how(name, w) > 0 || WL.how(rest, w) > 1; }); };
+
   /* what a page's own script needs of this one (static/sorter.js, dress.js) */
   WL.one = $; WL.all = $$; WL.make = make; WL.icon = icon; WL.keep = keep; WL.root = root; WL.five = ['might', 'agility', 'witchcraft', 'willpower', 'faith'];
   WL.watch = function (f) { watchers.push(f); f(); };
@@ -212,20 +225,27 @@
 
   /* ------------------------------------------------------------------------------------------------ the search */
   var find = $('#find'), input = $('#ask'), out = $('#answers');
-  function ask() {
-    var q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean), hits = [];
-    out.textContent = '';
-    if (!q.length || !WL.search) return;
+  /* the rows of data/search.js that hold every word, the likeliest first: that very name, a name with the words, then what is told of it */
+  WL.ask = function (text) {
+    var q = WL.words(text), whole = WL.plain(WL.az(text.trim())), hits = [];
+    if (!q.length || !WL.search) return [];
     WL.search.forEach(function (r) {
-      var n = r[0], all = n + ' ' + r[4], score = 0;
-      if (!q.every(function (w) { return all.indexOf(w) >= 0; })) return;
-      var whole = q.join(' ');
-      score = n === whole ? 5 : n.indexOf(whole) === 0 ? 4 : n.indexOf(whole) > 0 ? 3 : q.every(function (w) { return n.indexOf(w) >= 0; }) ? 2 : 1;
-      hits.push([score, r]);
+      var n = r.n = r.n || WL.plain(WL.az(r[0])), all = r.all = r.all || WL.plain(r[0] + ' ' + r[1] + ' ' + r[4]);
+      var inName = Math.min.apply(null, q.map(function (w) { return WL.how(n, w); })), inAll = Math.min.apply(null, q.map(function (w) { return WL.how(all, w); }));
+      if (!inAll) return;
+      var one = WL.how(n, whole.trim()) === 3, first = n.indexOf(whole) === 0;
+      hits.push([n === whole ? 9 : one && n.split(' ').length === whole.split(' ').length ? 8 : one && first ? 7 : inName === 3 ? 6 : first ? 5 : inName ? 3 + inName / 2 : inAll, r]);
     });
-    hits.sort(function (a, b) { return b[0] - a[0] || a[1][0].length - b[1][0].length; });
-    hits.slice(0, 40).forEach(function (h) {
-      var r = h[1], li = make('li'), a = make('a');
+    var most = Math.max.apply(null, hits.map(function (h) { return h[0]; }));
+    if (most > 1) hits = hits.filter(function (h) { return h[0] > 1; });       // a word inside another word only when there is nothing better
+    return hits.sort(function (a, b) { return b[0] - a[0] || a[1][0].length - b[1][0].length; }).map(function (h) { return h[1]; });
+  };
+  function ask() {
+    var hits = WL.ask(input.value);
+    out.textContent = '';
+    if (!WL.words(input.value).length || !WL.search) return;
+    hits.slice(0, 40).forEach(function (r) {
+      var li = make('li'), a = make('a');
       a.href = root + r[2];
       if (r[5]) { var im = make('img'); im.src = root + r[5]; im.alt = ''; a.appendChild(im); } else a.appendChild(icon(r[3]));
       a.appendChild(make('span', '', r[0])); a.appendChild(make('small', '', r[1])); li.appendChild(a); out.appendChild(li);
@@ -252,6 +272,32 @@
     });
     doc.addEventListener('keydown', function (ev) { if (ev.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(doc.activeElement.tagName)) open(ev); });
   }
+
+  /* the front page's fights: one after the other, until somebody picks one or stops them; never while nobody looks */
+  var front = $('.hero[data-front]');
+  if (front) (function () {
+    var dots = $$('[data-k]', front), hold = $('.hold', front), at = +front.dataset.at || 0, seen = true, busy = false, left = 0,
+      still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mark() { dots.forEach(function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); }); }
+    function stop(yes) { still = yes; left = 0; hold.setAttribute('aria-pressed', yes); hold.setAttribute('aria-label', yes ? 'let the pictures change' : 'stop the pictures'); }
+    function show(k) {
+      if (busy || k === at) return;
+      busy = true;
+      var old = $('picture', front), pic = make('picture', 'next'), tall = make('source'), img = make('img', 'pic'), u = 'img/hero' + (k ? '-' + (k + 1) : '');
+      tall.media = '(max-width:640px)'; tall.srcset = u + '-tall.png'; img.alt = dots[k].getAttribute('aria-label'); img.style.cssText = dots[k].dataset.mid;
+      img.onerror = function () { front.removeChild(pic); busy = false; left = 0; };
+      img.onload = function () {
+        at = k; mark(); img.offsetWidth; pic.className = '';
+        setTimeout(function () { front.removeChild(old); busy = false; left = 0; }, 900);
+      };
+      pic.appendChild(tall); pic.appendChild(img); front.insertBefore(pic, old.nextSibling); img.src = u + '.png';
+    }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(true); show(i); }); });
+    hold.addEventListener('click', function () { stop(!still); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(front);
+    setInterval(function () { if (!still && seen && !busy && !doc.hidden && ++left >= 8) show((at + 1) % dots.length); }, 1000);
+    mark(); stop(still);
+  })();
 
   /* plain letters for who finds the game's type hard to read */
   function easy() { doc.body.classList.toggle('easy', !!keep('easy')); $$('[data-easy]').forEach(function (b) { b.textContent = keep('easy') ? "the game's letters" : 'plain letters'; }); }

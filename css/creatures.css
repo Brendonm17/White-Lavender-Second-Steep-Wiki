@@ -40,6 +40,13 @@
 .ways .pic{height:124px}.ways .pic img{width:120px;height:120px}
 .ways .name{font-size:27px;line-height:30px}
 .wall .pic{height:120px}
+/* what stands still: one under the other */
+.stiller{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:12px 26px;align-items:start;margin:34px 0 0;scroll-margin-top:14px}
+.stiller .slate{background:#000}
+.stiller .slate img{display:block;width:210px;height:190px}
+.stiller .cream{display:table;margin:10px 0}
+.stiller .ans{margin:0}
+.stiller .folds{grid-column:1/-1;margin:0}
 .wall .pic img{width:120px;height:120px}
 .wall .name{font-size:18px;line-height:24px}
 .wall small{line-height:22px;display:block}
@@ -95,9 +102,13 @@ a.ty:hover{text-decoration:underline}
   .beast{grid-template-columns:minmax(0,1fr);gap:20px}
   .beast .who{margin:0 auto;max-width:100%;width:auto}
   .answers{margin-top:18px}
+  .stiller{grid-template-columns:auto minmax(0,1fr)}
+  .stiller .ans{grid-column:1/-1}
 }
 @media (max-width:640px){
   .stand{width:100%;min-height:0;padding-top:30px}
+  .stiller{grid-template-columns:minmax(0,1fr)}
+  .stiller .slate{justify-self:center}
   .stand img{width:315px;height:285px;max-width:100%;object-fit:contain}
   .told h1{font-size:27px;line-height:32px}
   .gifts{grid-template-columns:1fr}
@@ -109,6 +120,7 @@ a.ty:hover{text-decoration:underline}
   .wall .pic{height:96px}
   .wall .pic img{width:96px;height:96px;margin:0}
   .told .stat .row{flex-wrap:wrap}
+  .layers th[scope=row]:before{content:'layer '}
   .stack td[colspan]{grid-column:1/-1}
   .own .tell td{padding:0}
   .stack small.note{white-space:normal}

@@ -17,6 +17,7 @@ The wiki has all of it:
 | **[The dressing table](https://brendonm17.github.io/White-Lavender-Second-Steep-Wiki/items/dressing-table.html)** | put an outfit on a bug and see its looks and its numbers |
 | **[Creatures](https://brendonm17.github.io/White-Lavender-Second-Steep-Wiki/creatures/index.html)** | every bug and boss: what it does, what hurts it, what it drops |
 | **[The map](https://brendonm17.github.io/White-Lavender-Second-Steep-Wiki/areas/map.html)** | every place and the ways between them |
+| **[The pit](https://brendonm17.github.io/White-Lavender-Second-Steep-Wiki/how/the-pit.html)** | the hole without a bottom: its places, bosses, leaves and gear |
 | **[People](https://brendonm17.github.io/White-Lavender-Second-Steep-Wiki/people/index.html)** | who you meet and what they want |
 | **[Story](https://brendonm17.github.io/White-Lavender-Second-Steep-Wiki/story/index.html)** | the walkthrough, act by act (spoilers) |
 

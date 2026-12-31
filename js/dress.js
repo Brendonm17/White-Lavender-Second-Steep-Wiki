@@ -41,7 +41,7 @@
     kinds.forEach(function (c) {
       var into = s;
       if (kinds.length > 1) { into = make('optgroup'); into.label = c + 's'; s.appendChild(into); }
-      Object.keys(D).filter(function (i) { return D[i].c === c; }).sort(function (a, b) { return D[a].n < D[b].n ? -1 : 1; }).forEach(function (i) {
+      Object.keys(D).filter(function (i) { return D[i].c === c; }).sort(function (a, b) { return WL.az(D[a].n) < WL.az(D[b].n) ? -1 : 1; }).forEach(function (i) {
         var o = make('option', '', D[i].n); o.value = i; into.appendChild(o);
       });
     });
@@ -180,7 +180,7 @@
     Object.keys(acts).sort().forEach(function (a, n) {
       box.appendChild(make('h3', '', +a > 0 && +a < 6 ? 'act ' + a : 'the next steep'));
       if (!n) box.appendChild(one(''));
-      acts[a].sort(function (x, y) { return D[x].n < D[y].n ? -1 : 1; }).forEach(function (i) { box.appendChild(one(i)); });
+      acts[a].sort(function (x, y) { return WL.az(D[x].n) < WL.az(D[y].n) ? -1 : 1; }).forEach(function (i) { box.appendChild(one(i)); });
     });
     shelf.appendChild(box); mark();
     var on = $('[aria-pressed=true]', box);
