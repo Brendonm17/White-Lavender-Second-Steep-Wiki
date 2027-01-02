@@ -273,30 +273,35 @@
     doc.addEventListener('keydown', function (ev) { if (ev.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(doc.activeElement.tagName)) open(ev); });
   }
 
-  /* the front page's fights: one after the other, until somebody picks one or stops them; never while nobody looks */
+  /* the pictures behind the name: one by chance after the other, every one before one comes again, until somebody stops them;
+     never while nobody looks */
   var front = $('.hero[data-front]');
   if (front) (function () {
-    var dots = $$('[data-k]', front), hold = $('.hold', front), at = +front.dataset.at || 0, seen = true, busy = false, left = 0,
+    var list = JSON.parse(front.dataset.front), hold = $('.hold', front), at = +front.dataset.at || 0, bag = [], seen = true, busy = false, left = 0,
       still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function mark() { dots.forEach(function (d, i) { d.setAttribute('aria-current', i === at ? 'true' : 'false'); }); }
     function stop(yes) { still = yes; left = 0; hold.setAttribute('aria-pressed', yes); hold.setAttribute('aria-label', yes ? 'let the pictures change' : 'stop the pictures'); }
-    function show(k) {
-      if (busy || k === at) return;
+    function fill() {
+      list.forEach(function (x, i) { if (i !== at) bag.push(i); });
+      for (var i = bag.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = bag[i]; bag[i] = bag[k]; bag[k] = x; }
+    }
+    function show() {
+      if (busy) return;
       busy = true;
-      var old = $('picture', front), pic = make('picture', 'next'), tall = make('source'), img = make('img', 'pic'), u = 'img/hero' + (k ? '-' + (k + 1) : '');
-      tall.media = '(max-width:640px)'; tall.srcset = u + '-tall.png'; img.alt = dots[k].getAttribute('aria-label'); img.style.cssText = dots[k].dataset.mid;
-      img.onerror = function () { front.removeChild(pic); busy = false; left = 0; };
+      if (!bag.length) fill();
+      var k = bag.pop(), old = $('.pic', front), img = make('img', 'pic next');
+      img.alt = list[k][1];
+      img.onerror = function () { front.removeChild(img); busy = false; left = 0; };
       img.onload = function () {
-        at = k; mark(); img.offsetWidth; pic.className = '';
+        at = k; img.offsetWidth; img.className = 'pic';
         setTimeout(function () { front.removeChild(old); busy = false; left = 0; }, 900);
       };
-      pic.appendChild(tall); pic.appendChild(img); front.insertBefore(pic, old.nextSibling); img.src = u + '.png';
+      front.insertBefore(img, old.nextSibling); img.src = list[k][0];
     }
-    dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(true); show(i); }); });
+    $('.other', front).addEventListener('click', show);
     hold.addEventListener('click', function () { stop(!still); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(front);
-    setInterval(function () { if (!still && seen && !busy && !doc.hidden && ++left >= 8) show((at + 1) % dots.length); }, 1000);
-    mark(); stop(still);
+    setInterval(function () { if (!still && seen && !busy && !doc.hidden && ++left >= 8) show(); }, 1000);
+    stop(still);
   })();
 
   /* plain letters for who finds the game's type hard to read */
